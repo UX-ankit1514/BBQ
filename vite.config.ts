@@ -9,11 +9,20 @@ export default defineConfig({
     // Tailwind is not being actively used – do not remove them
     react(),
     tailwindcss(),
+    {
+      name: 'resolve-figma-asset',
+      resolveId(id) {
+        if (id.startsWith('figma:asset/')) {
+          return path.resolve(__dirname, 'src/assets', id.replace('figma:asset/', ''))
+        }
+      }
+    }
   ],
   resolve: {
     alias: {
       // Alias @ to the src directory
       '@': path.resolve(__dirname, './src'),
+      'figma:asset': path.resolve(__dirname, './src/assets'),
     },
   },
 

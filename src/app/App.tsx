@@ -1,9 +1,5 @@
 import React, { useState } from "react";
 import svgPaths from "../imports/svg-i3aopo8nrh";
-import imgEllipse1 from "figma:asset/a84e225e6105201e2132572d65b0543f912dbd86.png";
-import imgFrame26 from "figma:asset/1deeed30ee36e7f9ac7abf30be831705c42b59e6.png";
-import imgFrame27 from "figma:asset/1fe487b304b1e62f095e91ae9b1e6ce470606410.png";
-import imgFrame28 from "figma:asset/bea1cb3acfc823d6b673ac518731f9bee1b2f533.png";
 import imgRectangle1 from "figma:asset/d161898de5f29d0ba411e764ebcbb863b7d5d3fb.png";
 import imgMemphisHickory from "figma:asset/35f1cee4be36b521062ac51f2ea2ec23cc099269.png";
 import imgMemphisHickory1 from "figma:asset/965ff481714d54d428e4e77c49a135281353bc99.png";
@@ -214,8 +210,8 @@ function Navbar() {
 
 /* ─────────────────────────────────────────
    HERO SECTION
-   Layout: navbar (flow) → inner canvas
-   All elements centered on the vertical axis
+   Layout: Navbar → Two-col grid (text LEFT, ellipse RIGHT)
+   Main heading overlaps ellipse; all other text sits below.
 ───────────────────────────────────────── */
 function HeroSection() {
   return (
@@ -224,129 +220,145 @@ function HeroSection() {
         backgroundColor: "#E55937",
         position: "relative",
         overflow: "hidden",
-        /* total height = navbar (~90px) + inner canvas (760px) = ~850px */
-        minHeight: "850px",
       }}
     >
       <GrainOverlay />
       <Navbar />
 
-      {/* ── Inner canvas ── */}
-      <div style={{ position: "relative", height: "760px" }}>
-
-        {/* BBQ IS LIFE — centered horizontally, sits at top of canvas */}
+      {/* ── Hero grid: constrained container ── */}
+      <div
+        style={{
+          maxWidth: "1280px",
+          margin: "0 auto",
+          padding: "0 80px",
+          position: "relative",
+          overflow: "visible",
+        }}
+      >
+        {/* ══ ROW 1: Heading + Ellipse side-by-side ══ */}
         <div
           style={{
-            position: "absolute",
-            top: "24px",
-            left: 0,
-            right: 0,
-            textAlign: "center",
-            zIndex: 2,
-            pointerEvents: "none",
+            display: "flex",
+            alignItems: "flex-start",
+            gap: "0px",
+            position: "relative",
+            paddingTop: "32px",
           }}
         >
-          <h1
+          {/* LEFT: Heading — starts at left margin, extends toward center */}
+          <div
             style={{
-              fontFamily: "'Tilt Warp', cursive, sans-serif",
-              fontVariationSettings: "'XROT' 0, 'YROT' 0",
-              fontSize: "clamp(120px, 14.5vw, 210px)",
-              color: "#FFE974",
-              lineHeight: 1,
-              margin: 0,
-              fontWeight: 400,
-              display: "inline-block",
-              letterSpacing: "-0.01em",
-              whiteSpace: "nowrap",
+              flex: "0 0 42%",
+              position: "relative",
+              zIndex: 10,
+              paddingTop: "8px",
             }}
           >
-            BBQ IS LIFE
-          </h1>
-        </div>
-
-        {/* Blob / ellipse image — perfectly centered on the axis */}
-        {/* z-index:3 means it overlaps the title text (z:2) — original effect */}
-        <div
-          style={{
-            position: "absolute",
-            top: "14px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            zIndex: 3,
-            pointerEvents: "none",
-          }}
-        >
-          <div style={{ transform: "rotate(-24.14deg)" }}>
-            <img
-              src={imgEllipse1}
-              alt="BBQ meat"
+            <h1
               style={{
-                width: "clamp(680px, 68vw, 980px)",
-                height: "auto",
-                display: "block",
+                fontFamily: "'Tilt Warp', cursive, sans-serif",
+                fontVariationSettings: "'XROT' 0, 'YROT' 0",
+                fontSize: "clamp(72px, 9.5vw, 148px)",
+                color: "#FFE974",
+                lineHeight: 1,
+                margin: 0,
+                fontWeight: 400,
+                letterSpacing: "-0.01em",
+                whiteSpace: "nowrap",
+                textShadow:
+                  "0 4px 32px rgba(0,0,0,0.28), 0 2px 8px rgba(0,0,0,0.18)",
               }}
-            />
+            >
+              BBQ IS LIFE
+            </h1>
+          </div>
+
+          {/* RIGHT: Ellipse media — clean horizontal ellipse, no rotation */}
+          <div
+            style={{
+              flex: "1 1 58%",
+              /* Pull left so heading overlaps ellipse ~15-20% */
+              marginLeft: "-8%",
+              position: "relative",
+              zIndex: 3,
+              pointerEvents: "none",
+              minWidth: 0,
+            }}
+          >
+            {/* Ellipse mask — strict 50%/35% horizontal ellipse, NO rotation */}
+            <div
+              style={{
+                width: "100%",
+                aspectRatio: "16 / 10",
+                borderRadius: "50% / 35%",
+                overflow: "hidden",
+                boxShadow:
+                  "inset 0 0 0 4px rgba(0,0,0,0.35), 0 16px 56px rgba(0,0,0,0.32)",
+              }}
+            >
+              <img
+                src="/hero.gif"
+                alt="BBQ steak on a flaming grill"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "center",
+                  display: "block",
+                }}
+              />
+            </div>
           </div>
         </div>
 
-        {/* Tagline + description — anchored to bottom of canvas, centered container */}
+        {/* ══ ROW 2: Tagline + Description — below ellipse, no overlap ══ */}
         <div
           style={{
-            position: "absolute",
-            bottom: "64px",
-            left: 0,
-            right: 0,
-            zIndex: 15,
-            padding: "0 80px",
+            display: "flex",
+            alignItems: "flex-start",
+            gap: "64px",
+            /* Clear gap below ellipse: 56px from bottom of ellipse row */
+            paddingTop: "56px",
+            paddingBottom: "80px",
           }}
         >
-          <div
-            style={{
-              maxWidth: "1280px",
-              margin: "0 auto",
-              display: "flex",
-              alignItems: "flex-start",
-              gap: "64px",
-            }}
-          >
-            {/* Left: tagline */}
-            <div style={{ flexShrink: 0 }}>
-              <p
-                style={{
-                  fontFamily: "'Hepta Slab', serif",
-                  fontWeight: 500,
-                  fontSize: "clamp(42px, 4.5vw, 65px)",
-                  color: "#FFE974",
-                  lineHeight: 1.12,
-                  margin: 0,
-                  whiteSpace: "nowrap",
-                }}
-              >
-                BBQ Sauce.
-                <br />
-                Just Tastier
-              </p>
-            </div>
-
-            {/* Right: description */}
+          {/* Left: "BBQ Sauce. Just Tastier" tagline */}
+          <div style={{ flex: "0 0 auto", minWidth: 0 }}>
             <p
               style={{
                 fontFamily: "'Hepta Slab', serif",
-                fontWeight: 400,
-                fontSize: "20px",
+                fontWeight: 500,
+                fontSize: "clamp(36px, 3.8vw, 58px)",
                 color: "#FFE974",
-                lineHeight: 1.58,
+                lineHeight: 1.12,
                 margin: 0,
-                maxWidth: "620px",
-                paddingTop: "10px",
+                whiteSpace: "nowrap",
               }}
             >
-              Are you ready to fire up the grill and indulge in some
-              mouthwatering barbecue delights? There's something truly special
-              about the smoky aroma, the sizzling sounds, and the tender, juicy
-              flavors that come with a good barbecue session.
+              BBQ Sauce.
+              <br />
+              Just Tastier
             </p>
           </div>
+
+          {/* Right: description paragraph */}
+          <p
+            style={{
+              fontFamily: "'Hepta Slab', serif",
+              fontWeight: 400,
+              fontSize: "20px",
+              color: "#FFE974",
+              lineHeight: 1.6,
+              margin: 0,
+              maxWidth: "560px",
+              paddingTop: "8px",
+            }}
+          >
+            Are you ready to fire up the grill and indulge in some
+            mouthwatering barbecue delights? There's something truly special
+            about the smoky aroma, the sizzling sounds, and the tender, juicy
+            flavors that come with a good barbecue session.
+          </p>
         </div>
       </div>
     </section>
@@ -607,11 +619,11 @@ function SmokeDivider() {
    RECIPE CARD
 ───────────────────────────────────────── */
 function RecipeCard({
-  image,
+  gifSrc,
   title,
   subtitle,
 }: {
-  image: string;
+  gifSrc: string;
   title: string;
   subtitle?: string;
 }) {
@@ -654,12 +666,17 @@ function RecipeCard({
         Watch the video
       </a>
 
-      {/* Image */}
+      {/* GIF — autoplay + seamless loop natively via <img> */}
       <div className="recipe-card-img-wrap">
         <img
-          src={image}
+          src={gifSrc}
           alt={title}
-          style={{ height: "228px", objectFit: "cover" }}
+          style={{
+            height: "228px",
+            width: "100%",
+            objectFit: "cover",
+            display: "block",
+          }}
         />
         <div className="recipe-card-overlay" />
       </div>
@@ -738,10 +755,10 @@ function WhatsKookinSection() {
             alignItems: "flex-start",
           }}
         >
-          <RecipeCard image={imgFrame26} title="Intro into seasoning" />
-          <RecipeCard image={imgFrame27} title="How to Smoke Brats" />
+          <RecipeCard gifSrc="/seasoning.gif" title="Intro into seasoning" />
+          <RecipeCard gifSrc="/smoke_brats.gif" title="How to Smoke Brats" />
           <RecipeCard
-            image={imgFrame28}
+            gifSrc="/cuts.gif"
             title="Choosing the right cuts"
             subtitle="of meat"
           />
